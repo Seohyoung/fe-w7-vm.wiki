@@ -32,16 +32,19 @@
   - WalletModel, WalletView
 
 ### 기능
-- ModelProduct
-  - 전체상품리스트
-  - 상품마다 객체따위로 {price:500, stack:5} 상태값을 저장해놓고
-  - 배출될때 --stack (상품을 선택하면 2초 뒤에 상품이 배출된다.) 
-  - 투입금액에 따라 가능한 상품 리스트 반환 + stack:0 인 상품도 제외할 것
-  - 선택된 상품 정보 반환 -> model진행쪽
-  
-- ViewProduct
-  - 투입금액에 따라 가능한 상품 불들어오게
-  - 선택상품 표시 
+- ProductModel
+  - 각 상품의 재고, 가격등의 상태값 저장
+    - app.js의 productData 객체에서 보관
+  - 상품 선택 이벤트 발생시 재고상태 변경
+    - sell()
+    - progress으로 가격 정보 전달 기능 추가 필요
+  - Progress에서 잔액 변경시
+    - inputMoneyEvent() -> 현재 잔액으로 구입가능한 리스트 view로 notify() 
+- ProductView
+  - 상품 선택 이벤트
+    - selectProduct()
+  - 구매 가능 상품 표시
+    - addHighlight()
 - ModelProgress
   - 5초 카운트
     - 지나면 돈뱉고 돈넣을때마다 5초 초기화, 혹은 반환버튼 클릭
