@@ -25,13 +25,13 @@
 
 ### 구성
 - 상품화면
-  - ModelProduct, ViewProduct
+  - ProductModel, ProductView
 - 진행화면
-  - View진행, Model진행
+  - ProgressModel, ProgressView
 - 지갑화면
-  - wallet
+  - WalletModel, WalletView
 
-###
+### 기능
 - ModelProduct
   - 전체상품리스트
   - 상품마다 객체따위로 {price:500, stack:5} 상태값을 저장해놓고
